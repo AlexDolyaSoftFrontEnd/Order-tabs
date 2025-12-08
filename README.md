@@ -1,16 +1,160 @@
-# React + Vite
+# 📑 **Tabs Component — React + Lazy Loading + BEM + CSS Modules**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Компонент вкладок (табы) с плавной анимацией, ленивой загрузкой контента и современным дизайном.
+Оптимизирован под карточки товара, каталоги и интерфейсы с большим количеством информации.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Особенности
 
-## React Compiler
+* ⚡ **Lazy Loading вкладок (React.lazy + Suspense)**
+  Загружает вкладку только при первом открытии → уменьшает размер бандла.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+* 🎨 **BEM + CSS Modules**
+  Структурированный, масштабируемый и легко поддерживаемый код.
 
-## Expanding the ESLint configuration
+* ✨ **Плавная анимация underline и контента**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* 📱 **Адаптивный дизайн**
+
+* 🧩 **Простое расширение**
+  Добавление новых вкладок занимает пару строк.
+
+---
+
+## 📁 Структура файлов
+
+```
+Tabs/
+ ├── Tabs.jsx
+ ├── Tabs.module.css
+ └── Panels/
+        ├── Overview.jsx
+        ├── Specs.jsx
+        └── Reviews.jsx
+```
+
+---
+
+## 🔧 Использование
+
+### Импорт и рендер:
+
+```jsx
+import Tabs from "./Tabs/Tabs";
+
+function App() {
+  return (
+    <div>
+      <Tabs />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+## 📦 Реализация ленивой загрузки вкладок
+
+```jsx
+const Overview = lazy(() => import("./Panels/Overview"));
+const Specs = lazy(() => import("./Panels/Specs"));
+const Reviews = lazy(() => import("./Panels/Reviews"));
+```
+
+Lazy-loading:
+
+* уменьшает размер первоначального бандла
+* ускоряет загрузку страницы
+* загружает панели только при необходимости
+
+---
+
+## 💡 Принцип работы
+
+1. Компонент хранит активную вкладку в `useState`.
+2. Кнопки переключают состояние на `"overview"`, `"specs"` или `"reviews"`.
+3. `Suspense` показывает fallback `"Завантаження..."`, пока вкладка догружается.
+4. Выбранная вкладка рендерится через React.lazy.
+
+---
+
+## 🖥 Пример панели
+
+### `Overview.jsx`
+
+```jsx
+export default function Overview() {
+  return (
+    <div>
+      <h2>Портативний світлодіодний ліхтарик</h2>
+      <p>Опис товару...</p>
+    </div>
+  );
+}
+```
+
+---
+
+## 🎨 Стилизация BEM
+
+Каждый элемент следует структуре:
+
+```
+tabs
+tabs__header
+tabs__btn
+tabs__btn--active
+tabs__content
+tabs__panel
+```
+
+Это делает компонент:
+
+* предсказуемым
+* безопасным внутри CSS-Modules
+* пригодным для расширения
+
+---
+
+## 🔄 Преимущества Lazy-Tabs
+
+| Функция              | Польза                  |
+| -------------------- | ----------------------- |
+| Lazy loading         | Уменьшает размер бандла |
+| Suspense fallback    | Улучшает UX             |
+| Изолированные модули | Легче поддерживать      |
+| BEM структура        | Чистый код              |
+
+---
+
+## 🧩 Как добавить новую вкладку
+
+1. Создай файл:
+
+```
+Tabs/Panels/Delivery.jsx
+```
+
+2. Добавь ленивый импорт:
+
+```jsx
+const Delivery = lazy(() => import("./Panels/Delivery"));
+```
+
+3. Добавь кнопку:
+
+```jsx
+<button onClick={() => setActive("delivery")}>Доставка</button>
+```
+
+4. Выведи контент:
+
+```jsx
+{active === "delivery" && <Delivery />}
+```
+
+---
+
