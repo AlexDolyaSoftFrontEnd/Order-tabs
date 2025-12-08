@@ -1,0 +1,134 @@
+.tabs {
+  width: 100%;
+  margin-top: 20px;
+  font-family: Inter, sans-serif;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  border: 1px solid #d9d9d9;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+
+  padding: 22px 26px;
+
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ----- HEADER ----- */
+
+.tabs__header {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+/* Кнопки без рамок */
+.tabs__btn {
+  background: transparent;
+  border: none;                 
+  outline: none;                
+  
+  font-size: 16px;
+  padding: 12px 0;
+  cursor: pointer;
+  color: #777;
+
+  position: relative;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+/* Убираем некрасивую рамку браузера */
+.tabs__btn:focus-visible {
+  outline: none;
+}
+
+.tabs__btn:hover {
+  color: #444;
+  opacity: 0.85;
+}
+
+.tabs__btn--active {
+  color: #2a8cff;
+  font-weight: 600;
+}
+
+/* underline под активным табом */
+.tabs__btn--active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+  background: #2a8cff;
+
+  border-radius: 2px;
+
+  transform-origin: left;
+  animation: underlineSlide 0.25s ease forwards;
+}
+
+@keyframes underlineSlide {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ----- CONTENT ----- */
+
+.tabs__content {
+  padding-top: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.tabs__panel {
+  animation: fade 0.35s ease;
+  color: #444;
+  line-height: 1.6;
+}
+
+.tabs__panel h2,
+.tabs__panel h3 {
+  margin-top: 0;
+  color: #222;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabs__loading {
+  padding: 20px 0;
+  font-size: 15px;
+  color: #777;
+  animation: fade 0.3s ease;
+}
+
+
+/* ----- MOBILE ----- */
+
+@media (max-width: 480px) {
+  .tabs__header {
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 8px;
+  }
+
+  .tabs__btn {
+    font-size: 15px;
+  }
+}

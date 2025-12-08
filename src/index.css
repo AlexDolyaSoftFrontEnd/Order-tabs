@@ -1,0 +1,91 @@
+/* -----------------------------------------------------
+   🌐 Modern Normalize (2025)
+   Lightweight global reset for clean UI and consistent rendering.
+------------------------------------------------------ */
+
+/* Оптимизация рендера текста */
+*:where(:not(html, iframe, canvas, img, svg, video):not(svg *)) {
+  all: unset;
+  display: revert;
+}
+
+/* Восстанавливаем поведение интерактивных элементов */
+a, button {
+  cursor: pointer;
+}
+
+/* Убираем стандартные margin */
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote {
+  margin: 0;
+}
+
+/* Улучшаем типографику */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Убирает отступы у ul/ol */
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Корректный box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Снимаем аутлайны, но оставляем доступность */
+:focus {
+  outline: 2px solid #409eff;
+  outline-offset: 3px;
+}
+
+/* Гарантированный размер изображений */
+img, picture, video, canvas, svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* Наследование шрифтов */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Убираем скачки при появлении скролла */
+html {
+  scrollbar-gutter: stable both-edges;
+}
+
+/* Блокируем подсветку цвета при тапе на мобилке */
+a, button, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Убираем подчеркивания по умолчанию */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Улучшаем доступность */
+button {
+  background: none;
+  border: none;
+}
+
+/* Прячем элементы для screen readers */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
